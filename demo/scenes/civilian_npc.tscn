@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://c8y3k4m5n6p7q"]
+
+[ext_resource type="Script" path="res://addons/hex_civil/core/hex_civil_agent.gd" id="1_agent"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_civ"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.25, 0.45, 0.75, 1)
+roughness = 0.6
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+material = SubResource("StandardMaterial3D_body")
+radius = 0.35
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+albedo_color = Color(0.92, 0.78, 0.65, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("StandardMaterial3D_head")
+radius = 0.22
+height = 0.44
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_civ"]
+
+[node name="CivilianNPC" type="CharacterBody3D"]
+script = ExtResource("1_agent")
+civilian_name = "Town Citizen"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_civ")
+
+[node name="MeshContainer" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="MeshContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="MeshContainer"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="FacingIndicator" type="MeshInstance3D" parent="MeshContainer"]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.3, 0, 1.45, -0.25)
+mesh = SubResource("CapsuleMesh_body")
+
+[node name="SpeechBubble" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+visible = false
+billboard = 1
+text = "Good day, traveler!"
+font_size = 28
+outline_size = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_civ")
+}
+

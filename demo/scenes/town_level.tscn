@@ -1,0 +1,303 @@
+[gd_scene load_steps=19 format=3 uid="uid://b8m3k2v1x9y8z"]
+
+[ext_resource type="Script" path="res://demo/scripts/demo_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://addons/hex_civil/core/hex_poi.gd" id="2_poi"]
+[ext_resource type="Script" path="res://addons/hex_civil/spawner/hex_civil_spawner_3d.gd" id="3_spawner"]
+[ext_resource type="PackedScene" path="res://demo/scenes/civilian_npc.tscn" id="4_npc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.35, 0.55, 0.85, 1)
+sky_horizon_color = Color(0.7, 0.75, 0.8, 1)
+ground_bottom_color = Color(0.2, 0.2, 0.2, 1)
+ground_horizon_color = Color(0.7, 0.75, 0.8, 1)
+
+[sub_resource type="Sky" id="Sky_env"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_level"]
+background_mode = 2
+sky = SubResource("Sky_env")
+ambient_light_source = 3
+ambient_light_color = Color(0.4, 0.45, 0.5, 1)
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+albedo_color = Color(0.28, 0.38, 0.25, 1)
+roughness = 0.85
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+material = SubResource("StandardMaterial3D_ground")
+size = Vector2(80, 80)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_road"]
+albedo_color = Color(0.45, 0.42, 0.38, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_road"]
+material = SubResource("StandardMaterial3D_road")
+size = Vector3(6, 0.05, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wood"]
+albedo_color = Color(0.4, 0.28, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_building"]
+material = SubResource("StandardMaterial3D_wood")
+size = Vector3(8, 4, 8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.3, 0.32, 0.35, 1)
+metallic = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_anvil"]
+material = SubResource("StandardMaterial3D_metal")
+size = Vector3(0.6, 0.8, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cloth"]
+albedo_color = Color(0.85, 0.2, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stall"]
+material = SubResource("StandardMaterial3D_cloth")
+size = Vector3(3, 2.5, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.1, 0.12, 0.16, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="TownLevel" type="Node3D" node_paths=PackedStringArray("sun_light", "world_environment")]
+script = ExtResource("1_controller")
+sun_light = NodePath("DirectionalLight3D")
+world_environment = NodePath("WorldEnvironment")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_level")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 20, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.965926, -0.183013, 0.183013, 0, 0.707107, 0.707107, -0.258819, -0.683013, 0.683013, 5, 16, 22)
+current = true
+fov = 55.0
+
+[node name="EnvironmentProps" type="Node3D" parent="."]
+
+[node name="GroundMesh" type="MeshInstance3D" parent="EnvironmentProps"]
+mesh = SubResource("PlaneMesh_ground")
+
+[node name="MainStreet" type="MeshInstance3D" parent="EnvironmentProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_road")
+
+[node name="CrossStreet" type="MeshInstance3D" parent="EnvironmentProps"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_road")
+
+[node name="BlacksmithShop" type="MeshInstance3D" parent="EnvironmentProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, -10)
+mesh = SubResource("BoxMesh_building")
+
+[node name="TavernBuilding" type="MeshInstance3D" parent="EnvironmentProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 2, -10)
+mesh = SubResource("BoxMesh_building")
+
+[node name="HouseResidential" type="MeshInstance3D" parent="EnvironmentProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, 12)
+mesh = SubResource("BoxMesh_building")
+
+[node name="AnvilVisual" type="MeshInstance3D" parent="EnvironmentProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.4, -8)
+mesh = SubResource("BoxMesh_anvil")
+
+[node name="MarketStallVisual" type="MeshInstance3D" parent="EnvironmentProps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.25, 4)
+mesh = SubResource("BoxMesh_stall")
+
+[node name="POIs" type="Node3D" parent="."]
+
+[node name="BlacksmithForgePOI" type="Node3D" parent="POIs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -8)
+script = ExtResource("2_poi")
+poi_id = "poi_anvil_01"
+poi_name = "Blacksmith Forge Anvil"
+poi_type = 3
+benefit_rate_per_sec = 4.0
+interact_animation = "hammer_anvil"
+required_profession = 1
+
+[node name="MarketStallPOI" type="Node3D" parent="POIs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 4)
+script = ExtResource("2_poi")
+poi_id = "poi_market_01"
+poi_name = "Town Market Stall"
+poi_type = 4
+max_slots = 2
+benefit_need = 2
+benefit_rate_per_sec = 6.0
+interact_animation = "tend_counter"
+required_profession = 2
+
+[node name="TavernTablePOI" type="Node3D" parent="POIs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -8)
+script = ExtResource("2_poi")
+poi_id = "poi_tavern_01"
+poi_name = "Tavern Table & Drinks"
+poi_type = 5
+max_slots = 4
+benefit_need = 3
+benefit_rate_per_sec = 8.0
+interact_animation = "drink"
+
+[node name="ResidentialBedPOI" type="Node3D" parent="POIs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, 10)
+script = ExtResource("2_poi")
+poi_id = "poi_bed_01"
+poi_name = "Comfortable Bed"
+poi_type = 1
+benefit_rate_per_sec = 12.0
+interact_animation = "sleep"
+
+[node name="GuardPostPOI" type="Node3D" parent="POIs"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -18)
+script = ExtResource("2_poi")
+poi_id = "poi_guard_gate"
+poi_name = "Town Gate Sentry Post"
+poi_type = 7
+benefit_rate_per_sec = 2.0
+interact_animation = "guard_idle"
+required_profession = 4
+
+[node name="Spawners" type="Node3D" parent="."]
+
+[node name="BlacksmithSpawner" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0, -7)
+script = ExtResource("3_spawner")
+spawner_id = "spwn_blacksmith"
+population_count = 1
+profession = 1
+spawn_radius = 2.0
+assigned_home_poi = NodePath("../../POIs/ResidentialBedPOI")
+assigned_work_poi = NodePath("../../POIs/BlacksmithForgePOI")
+civilian_prefab = ExtResource("4_npc")
+
+[node name="MerchantSpawner" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 3)
+script = ExtResource("3_spawner")
+spawner_id = "spwn_merchant"
+population_count = 1
+profession = 2
+spawn_radius = 2.0
+assigned_home_poi = NodePath("../../POIs/ResidentialBedPOI")
+assigned_work_poi = NodePath("../../POIs/MarketStallPOI")
+civilian_prefab = ExtResource("4_npc")
+
+[node name="GuardSpawner" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16)
+script = ExtResource("3_spawner")
+spawner_id = "spwn_guard"
+population_count = 1
+profession = 4
+spawn_radius = 2.0
+assigned_home_poi = NodePath("../../POIs/ResidentialBedPOI")
+assigned_work_poi = NodePath("../../POIs/GuardPostPOI")
+civilian_prefab = ExtResource("4_npc")
+
+[node name="CitizenSpawner" type="Node3D" parent="Spawners"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("3_spawner")
+spawner_id = "spwn_citizens"
+population_count = 4
+spawn_radius = 6.0
+assigned_home_poi = NodePath("../../POIs/ResidentialBedPOI")
+assigned_work_poi = NodePath("../../POIs/TavernTablePOI")
+civilian_prefab = ExtResource("4_npc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopPanel" type="PanelContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 85.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/TopPanel"]
+layout_mode = 2
+
+[node name="ClockLabel" type="Label" parent="CanvasLayer/Control/TopPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "World Clock: 08:00 AM (Day 1) | Phase: Day Shift"
+horizontal_alignment = 1
+
+[node name="StateSummaryLabel" type="Label" parent="CanvasLayer/Control/TopPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 14
+text = "Civilians: 7 Total | Working: 0 | Resting/Home: 0 | Idle: 7 | Needs: 0 | Panicking: 0"
+horizontal_alignment = 1
+
+[node name="BottomPanel" type="PanelContainer" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -90.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="PanicButton" type="Button" parent="CanvasLayer/Control/BottomPanel/HBoxContainer"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+text = "Trigger Threat Alarm"
+
+[node name="AdvanceHourButton" type="Button" parent="CanvasLayer/Control/BottomPanel/HBoxContainer"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+text = "Advance Time (+2h)"
+
+[node name="ExportButton" type="Button" parent="CanvasLayer/Control/BottomPanel/HBoxContainer"]
+custom_minimum_size = Vector2(210, 44)
+layout_mode = 2
+text = "Export to SpacetimeDB JSON"
+
+[node name="SpeedLabel" type="Label" parent="CanvasLayer/Control/BottomPanel/HBoxContainer"]
+layout_mode = 2
+text = "Simulation Speed: 6x"
+
+[node name="SpeedSlider" type="HSlider" parent="CanvasLayer/Control/BottomPanel/HBoxContainer"]
+custom_minimum_size = Vector2(160, 20)
+layout_mode = 2
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 40.0
+value = 6.0
+

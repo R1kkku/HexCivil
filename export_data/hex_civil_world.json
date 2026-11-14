@@ -1,0 +1,161 @@
+{
+	"format_version": "1.0",
+	"engine": "HexCivil-Godot4",
+	"timestamp": "2026-11-11T20:40:00",
+	"world_settings": {
+		"day_cycle_minutes": 24.0,
+		"default_start_hour": 8.0,
+		"hibernation_radius": 75.0
+	},
+	"pois": [
+		{
+			"id": "poi_anvil_01",
+			"name": "Blacksmith Forge Anvil",
+			"type": "ANVIL_FORGE",
+			"type_int": 3,
+			"position": {
+				"x": -6.0,
+				"y": 0.0,
+				"z": -8.0
+			},
+			"rotation_y": 0.0,
+			"max_slots": 1,
+			"interaction_radius": 1.5,
+			"benefit_need": 3,
+			"benefit_rate": 4.0,
+			"interact_animation": "hammer_anvil",
+			"required_profession": 1
+		},
+		{
+			"id": "poi_market_01",
+			"name": "Town Market Stall",
+			"type": "MARKET_STALL",
+			"type_int": 4,
+			"position": {
+				"x": 6.0,
+				"y": 0.0,
+				"z": 4.0
+			},
+			"rotation_y": 0.0,
+			"max_slots": 2,
+			"interaction_radius": 1.5,
+			"benefit_need": 2,
+			"benefit_rate": 6.0,
+			"interact_animation": "tend_counter",
+			"required_profession": 2
+		},
+		{
+			"id": "poi_tavern_01",
+			"name": "Tavern Table & Drinks",
+			"type": "TAVERN_TABLE",
+			"type_int": 5,
+			"position": {
+				"x": 9.0,
+				"y": 0.0,
+				"z": -8.0
+			},
+			"rotation_y": 0.0,
+			"max_slots": 4,
+			"interaction_radius": 1.5,
+			"benefit_need": 3,
+			"benefit_rate": 8.0,
+			"interact_animation": "drink",
+			"required_profession": 0
+		},
+		{
+			"id": "poi_bed_01",
+			"name": "Comfortable Bed",
+			"type": "BED",
+			"type_int": 1,
+			"position": {
+				"x": -12.0,
+				"y": 0.0,
+				"z": 10.0
+			},
+			"rotation_y": 0.0,
+			"max_slots": 1,
+			"interaction_radius": 1.5,
+			"benefit_need": 1,
+			"benefit_rate": 12.0,
+			"interact_animation": "sleep",
+			"required_profession": 0
+		},
+		{
+			"id": "poi_guard_gate",
+			"name": "Town Gate Sentry Post",
+			"type": "GUARD_POST",
+			"type_int": 7,
+			"position": {
+				"x": 0.0,
+				"y": 0.0,
+				"z": -18.0
+			},
+			"rotation_y": 0.0,
+			"max_slots": 1,
+			"interaction_radius": 1.5,
+			"benefit_need": 3,
+			"benefit_rate": 2.0,
+			"interact_animation": "guard_idle",
+			"required_profession": 4
+		}
+	],
+	"spawners": [
+		{
+			"id": "spwn_blacksmith",
+			"profession": "BLACKSMITH",
+			"profession_int": 1,
+			"count": 1,
+			"radius": 2.0,
+			"position": {
+				"x": -7.0,
+				"y": 0.0,
+				"z": -7.0
+			},
+			"assigned_home_poi_id": "poi_bed_01",
+			"assigned_work_poi_id": "poi_anvil_01"
+		},
+		{
+			"id": "spwn_merchant",
+			"profession": "MERCHANT",
+			"profession_int": 2,
+			"count": 1,
+			"radius": 2.0,
+			"position": {
+				"x": 7.0,
+				"y": 0.0,
+				"z": 3.0
+			},
+			"assigned_home_poi_id": "poi_bed_01",
+			"assigned_work_poi_id": "poi_market_01"
+		},
+		{
+			"id": "spwn_guard",
+			"profession": "GUARD",
+			"profession_int": 4,
+			"count": 1,
+			"radius": 2.0,
+			"position": {
+				"x": 0.0,
+				"y": 0.0,
+				"z": -16.0
+			},
+			"assigned_home_poi_id": "poi_bed_01",
+			"assigned_work_poi_id": "poi_guard_gate"
+		},
+		{
+			"id": "spwn_citizens",
+			"profession": "COMMONER",
+			"profession_int": 0,
+			"count": 4,
+			"radius": 6.0,
+			"position": {
+				"x": 0.0,
+				"y": 0.0,
+				"z": 0.0
+			},
+			"assigned_home_poi_id": "poi_bed_01",
+			"assigned_work_poi_id": "poi_tavern_01"
+		}
+	]
+}
+

@@ -1,0 +1,31 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; but it can also be edited by text files.
+
+config_version=5
+
+[application]
+
+config/name="HexCivil"
+config/description="MMORPG Civilian AI & Life Simulation System for Godot 4 + SpacetimeDB"
+config/version="1.0.0"
+run/main_scene="res://demo/scenes/town_level.tscn"
+config/features=PackedStringArray("4.3", "Forward Plus")
+config/icon="res://addons/hex_civil/icons/hex_civil_icon.svg"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/hex_civil/plugin.cfg")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+textures/vram_compression/import_s3tc_bptc=true
+
